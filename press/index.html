@@ -82,7 +82,7 @@
 <main>
 <section id="clip">
   <div class="col pair">
-    <video controls playsinline preload="metadata" poster="../media/poster.jpg">
+    <video id="film" controls muted loop playsinline preload="metadata" poster="../media/poster.jpg" aria-label="Fireflies on iPhone: the fireflies cover a meal, then fly away to show it.">
       <source src="../media/fireflies-preview.mp4" type="video/mp4">
     </video>
     <div>
@@ -153,5 +153,14 @@
   </div>
 </section>
 </main>
+<script>
+  // Plays by itself, silent and looping, unless the reader asked for less motion.
+  (function () {
+    var v = document.getElementById("film");
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.autoplay = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  })();
+</script>
 </body>
 </html>
