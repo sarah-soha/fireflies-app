@@ -56,6 +56,8 @@
   .pair { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 3rem; align-items: center; }
   @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
   .shots a { color: var(--cream); }
+  .game p { margin: 0 0 1rem; }
+  .poemlines { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.8; color: var(--gold); }
 </style>
 </head>
 <body>
@@ -85,17 +87,11 @@
     <video id="film" controls muted loop playsinline preload="metadata" poster="../media/poster.jpg" aria-label="Fireflies on iPhone: the fireflies cover a meal, then fly away to show it.">
       <source src="../media/fireflies-preview.mp4" type="video/mp4">
     </video>
-    <div>
-      <h2>Facts</h2>
-      <dl>
-      <dt>Name</dt><dd>Fireflies: What to Eat</dd>
-      <dt>Made by</dt><dd>Sarah Soha, the Netherlands</dd>
-      <dt>Platform</dt><dd>iPhone</dd>
-      <dt>Price</dt><dd>Free, with an optional one-time purchase</dd>
-      <dt>Launch</dt><dd>Thursday 10 December 2026</dd>
-      <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6809852904">apps.apple.com/app/id6809852904</a></dd>
-      <dt>Contact</dt><dd><a href="mailto:fireflies.app@icloud.com">fireflies.app@icloud.com</a></dd>
-    </dl>
+    <div class="game">
+      <h2>Play to decide</h2>
+      <p>When you can't decide what to eat, a universe of fireflies covers a meal. Tap, hold and swipe, and you feel them under your fingertips. To me, a tap feels like popping a bubble. Play a little, and they fly away to reveal a surprise meal.</p>
+      <p>With VoiceOver, you can play without seeing the screen. Each time you replay, you hear a different line of a little poem:</p>
+      <p class="poemlines">Thousands of fireflies come close to surround you.<br>The darting fireflies are curious to know you.<br>All the fireflies light up as they find you.</p>
     </div>
   </div>
 </section>
@@ -150,6 +146,21 @@
   <div class="col text">
     <h2>About Sarah</h2>
     <p>I am from Bangladesh, living in the Netherlands with my little love and my hardworking husband. I'm a UX designer. I also founded HowICan, to help women find jobs or get promoted. At ASML, I led design from start to finish to create software applications.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col text">
+    <h2>Facts</h2>
+    <dl>
+      <dt>Name</dt><dd>Fireflies: What to Eat</dd>
+      <dt>Made by</dt><dd>Sarah Soha, the Netherlands</dd>
+      <dt>Platform</dt><dd>iPhone</dd>
+      <dt>Price</dt><dd>Free, with an optional one-time purchase</dd>
+      <dt>Launch</dt><dd>Thursday 10 December 2026</dd>
+      <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6809852904">apps.apple.com/app/id6809852904</a></dd>
+      <dt>Contact</dt><dd><a href="mailto:fireflies.app@icloud.com">fireflies.app@icloud.com</a></dd>
+    </dl>
   </div>
 </section>
 </main>
