@@ -34,7 +34,8 @@
   .btn.line { border: 1px solid var(--rule); color: var(--cream); }
   section { padding: 4rem 0; border-top: 1px solid var(--rule); }
   .story p { margin: 0 0 1rem; }
-  .story .dedication { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.35rem; margin: 0 0 2rem; }
+  .story .dedication { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.35rem; margin: 0 0 1rem; }
+  .story .poem { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.8; margin: 0 0 3rem; }
   video { display: block; width: 100%; max-width: 22rem; border-radius: 22px; background: #000; }
   ul.does { padding-left: 1.1rem; margin: 0; } ul.does li { margin-bottom: 0.6rem; }
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 1rem; }
@@ -43,17 +44,30 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
   dt { color: var(--muted); } dd { margin: 0; }
   .note { color: var(--muted); font-size: 0.95rem; }
+  header { position: relative; overflow: hidden; text-align: center; padding: 5.5rem 0 4.5rem; }
+  header .glow { position: absolute; inset: 0; pointer-events: none; }
+  header .glow i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFE3A3;
+    box-shadow: 0 0 12px 4px rgba(233,201,138,.55); opacity: .85; }
+  .head { flex-direction: column; justify-content: center; position: relative; }
+  .pitch { font-family: var(--serif); font-size: 1.35rem; color: var(--cream); max-width: 32rem; margin: 0.6rem auto 0; }
+  .buttons { justify-content: center; position: relative; }
+  header .note { position: relative; }
+  .pair { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+  .shots a { color: var(--cream); }
 </style>
 </head>
 <body>
 
 <header>
+  <div class="glow" aria-hidden="true"><i style="left:8%;top:22%;transform:scale(1)"></i><i style="left:17%;top:64%;transform:scale(0.6)"></i><i style="left:26%;top:35%;transform:scale(0.8)"></i><i style="left:71%;top:18%;transform:scale(0.7)"></i><i style="left:84%;top:52%;transform:scale(1)"></i><i style="left:92%;top:30%;transform:scale(0.5)"></i><i style="left:63%;top:78%;transform:scale(0.6)"></i><i style="left:38%;top:85%;transform:scale(0.5)"></i><i style="left:12%;top:88%;transform:scale(0.7)"></i><i style="left:78%;top:86%;transform:scale(0.8)"></i><i style="left:55%;top:12%;transform:scale(0.5)"></i><i style="left:95%;top:72%;transform:scale(0.6)"></i></div>
   <div class="col">
     <div class="head">
       <img src="logo-256.png" alt="The Fireflies app icon: two glowing fireflies on a violet night">
       <div>
         <h1>Fireflies: What to Eat</h1>
         <p class="when">An iPhone app. Launches Thursday 10 December 2026.</p>
+        <p class="pitch">Find meals you've cooked and easy recipes with what's in your fridge.</p>
       </div>
     </div>
     <div class="buttons">
@@ -66,40 +80,22 @@
 
 <main>
 <section id="clip">
-  <div class="col">
-    <h2>The video</h2>
+  <div class="col pair">
     <video controls playsinline preload="metadata" poster="../media/poster.jpg">
       <source src="../media/fireflies-preview.mp4" type="video/mp4">
     </video>
-  </div>
-</section>
-
-<section class="story">
-  <div class="col text">
-    <p class="dedication">Fireflies is for my dad.</p>
-    <h2>My story</h2>
-    <p>I'm building an app for my dad while my baby girl sleeps next to me. She was six months old when I started. Now she laughs at her own jokes!</p>
-    <p>I am from Bangladesh, living in the Netherlands with my little love and my hardworking husband. When my husband asks me what we should eat, I get stressed, draw a blank, and repeat a recent meal. So I told him I'd make an app. And I did!</p>
-    <p>My dad told me cooking is art. He showed me my first firefly. It's a magical moment I can close my eyes and go back to. That's why I named it Fireflies.</p>
-    <p>It took me 10 months, with all the hardships and heart melting hugs that come with being a mom, to get Fireflies from my bedroom to the App Store.</p>
-    <p>Sarah</p>
-  </div>
-</section>
-
-<section>
-  <div class="col text">
-    <h2>What it does</h2>
-    <p>Apple approved the app I designed and built with AI, to find meals you've cooked and easy recipes with what's in your fridge.</p>
-    <ul class="does">
-      <li>It supports 7 of Apple's accessibility features.</li>
-      <li>Play a fun game you can feel under your fingertips, and let it pick a meal for you.</li>
-      <li>Type "tomato" and find a meal you made with tomato.</li>
-      <li>Coming soon: type "cozy" or "protein" and find meals by how they feel.</li>
-      <li>Type "tomato" and see the ingredients of the recipe before spending time reading it.</li>
-      <li>Share a blog recipe from any social media, get the ingredients automatically.</li>
-      <li>Add notes and tags to plan, filter and share your meals.</li>
-      <li>Use it at home, or in the grocery aisle.</li>
-    </ul>
+    <div>
+      <h2>Facts</h2>
+      <dl>
+      <dt>Name</dt><dd>Fireflies: What to Eat</dd>
+      <dt>Made by</dt><dd>Sarah Soha, the Netherlands</dd>
+      <dt>Platform</dt><dd>iPhone</dd>
+      <dt>Price</dt><dd>Free, with an optional one-time purchase</dd>
+      <dt>Launch</dt><dd>Thursday 10 December 2026</dd>
+      <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6809852904">apps.apple.com/app/id6809852904</a></dd>
+      <dt>Contact</dt><dd><a href="mailto:fireflies.app@icloud.com">fireflies.app@icloud.com</a></dd>
+    </dl>
+    </div>
   </div>
 </section>
 
@@ -121,23 +117,38 @@
 
 <section>
   <div class="col text">
-    <h2>About Sarah</h2>
-    <p>I'm a UX designer. I also founded HowICan, to help women find jobs or get promoted. At ASML, I led design from start to finish and served as Communications Coordinator.</p>
+    <h2>What it does</h2>
+    <p>Apple approved the app I designed and built with AI, to find meals you've cooked and easy recipes with what's in your fridge.</p>
+    <ul class="does">
+      <li>It supports 7 of Apple's accessibility features.</li>
+      <li>Play a fun game you can feel under your fingertips, and let it pick a meal for you.</li>
+      <li>Type "tomato" and find a meal you made with tomato.</li>
+      <li>Coming soon: type "cozy" or "protein" and find meals by how they feel.</li>
+      <li>Type "tomato" and see the ingredients of the recipe before spending time reading it.</li>
+      <li>Share a blog recipe from any social media, get the ingredients automatically.</li>
+      <li>Add notes to share and search your meals.</li>
+      <li>Add tags to plan, organise and filter your meals.</li>
+      <li>Use it at home, or in the grocery aisle.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="story">
+  <div class="col text">
+    <p class="dedication">Fireflies is for my dad.</p>
+    <p class="poem">He told me cooking is art,<br>He showed me my first firefly.<br>He told me to dream,<br>He showed me how.<br>I know mine now,<br>It's fireflies.</p>
+    <h2>My story</h2>
+    <p>I'm building an app for my dad while my baby girl sleeps next to me. She was six months old when I started. Now she laughs at her own jokes!</p>
+    <p>I am from Bangladesh, living in the Netherlands with my little love and my hardworking husband. When my husband asks me what we should eat, I get stressed, draw a blank, and repeat a recent meal. So I told him I'd make an app. And I did!</p>
+    <p>It took me 10 months, with all the hardships and heart melting hugs that come with being a mom, to get Fireflies from my bedroom to the App Store.</p>
+    <p>Sarah</p>
   </div>
 </section>
 
 <section>
-  <div class="col">
-    <h2>Facts</h2>
-    <dl>
-      <dt>Name</dt><dd>Fireflies: What to Eat</dd>
-      <dt>Made by</dt><dd>Sarah Soha, the Netherlands</dd>
-      <dt>Platform</dt><dd>iPhone</dd>
-      <dt>Price</dt><dd>Free, with an optional one-time purchase</dd>
-      <dt>Launch</dt><dd>Thursday 10 December 2026</dd>
-      <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6809852904">apps.apple.com/app/id6809852904</a></dd>
-      <dt>Contact</dt><dd><a href="mailto:fireflies.app@icloud.com">fireflies.app@icloud.com</a></dd>
-    </dl>
+  <div class="col text">
+    <h2>About Sarah</h2>
+    <p>I'm a UX designer. I also founded HowICan, to help women find jobs or get promoted. At ASML, I led design from start to finish and served as Communications Coordinator.</p>
   </div>
 </section>
 </main>
