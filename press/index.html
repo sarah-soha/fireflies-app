@@ -58,26 +58,75 @@
   .shots a { color: var(--cream); }
   .game p { margin: 0 0 1rem; }
   .poemlines { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.8; color: var(--gold); }
+
+  /* New hero (mock) */
+  header.hero { position: relative; overflow: hidden; text-align: left; padding: 0; min-height: 92vh; display: flex;
+    background: radial-gradient(120% 80% at 80% 110%, #3A1A3E 0%, #1A0B22 45%, var(--night) 80%); }
+  .hero .wrap { position: relative; max-width: 72rem; width: 100%; margin: 0 auto; padding: 1.75rem 1.5rem 2.5rem; display: flex; flex-direction: column; }
+  .hero .bar { display: flex; justify-content: space-between; align-items: center; }
+  .hero .brand { display: flex; align-items: center; gap: .65rem; font-family: var(--serif); font-size: 1.2rem; }
+  .hero .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .hero .tag { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule); padding: .35rem .8rem; border-radius: 999px; }
+  .hero .lead { margin: auto 0; padding: 4rem 0; max-width: 52rem; }
+  .hero .eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 1.5rem; }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 1.02; letter-spacing: -.02em; margin: 0; }
+  .hero h1 .name { display: block; font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; color: var(--muted); font-family: var(--sans); margin-bottom: 1.1rem; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero .buttons { justify-content: flex-start; margin-top: 2.75rem; gap: 1.5rem; align-items: center; }
+  .hero .btn.main { padding: 1rem 1.6rem; box-shadow: 0 0 40px rgba(233,201,138,.35); }
+  .hero .btn .sub { font-weight: 400; opacity: .65; margin-left: .35rem; }
+  .hero .btn.text { color: var(--cream); padding: .5rem 0; border-bottom: 1px solid rgba(255,244,226,.35); border-radius: 0; }
+  .hero .strip { list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .hero .strip b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: var(--cream); }
+  .hero .strip span { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 720px) { .hero .strip { grid-template-columns: 1fr; gap: .9rem; } .hero .lead { padding: 3rem 0; } }
+  .sky { position: absolute; inset: 0; pointer-events: none; }
+  .aura { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .a1 { width: 46vw; height: 46vw; right: -8vw; top: 8vh; background: radial-gradient(circle, rgba(233,201,138,.22), transparent 65%); }
+  .a2 { width: 38vw; height: 38vw; left: -10vw; bottom: -12vw; background: radial-gradient(circle, rgba(140,80,170,.30), transparent 65%); }
+  .flies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #FFE3A3; transform: scale(var(--s));
+    box-shadow: 0 0 10px 3px rgba(233,201,138,.6); opacity: .8; animation: drift var(--t) ease-in-out var(--d) infinite alternate, blink 3.2s ease-in-out var(--d) infinite; }
+  @keyframes drift { to { translate: 18px -26px; } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .flies i { animation: none; } }
+  .pair-flies { position: absolute; right: 1vw; top: 52%; translate: 0 -50%; width: min(33vw, 470px); mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+    animation: hover 7s ease-in-out infinite alternate; }
+  @keyframes hover { to { translate: 0 -54%; } }
+  @media (max-width: 720px) { .pair-flies { width: 70vw; right: -14vw; top: 22%; opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .pair-flies { animation: none; } }
+  .hero .embargo { color: var(--muted); font-size: .9rem; margin: 1.5rem 0 0; }
+  .hero h1 { max-width: 15ch; }
+  .hero .subhead { font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.5; color: var(--cream); opacity: .85; max-width: 36rem; margin: 1.75rem 0 0; }
+  .me { margin: 0; } .me img { width: 100%; border-radius: 22px; display: block; }
+  .me figcaption { margin-top: .6rem; font-size: .9rem; }
+  .about .pair { align-items: center; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="glow" aria-hidden="true"><i style="left:8%;top:22%;transform:scale(1)"></i><i style="left:17%;top:64%;transform:scale(0.6)"></i><i style="left:26%;top:35%;transform:scale(0.8)"></i><i style="left:71%;top:18%;transform:scale(0.7)"></i><i style="left:84%;top:52%;transform:scale(1)"></i><i style="left:92%;top:30%;transform:scale(0.5)"></i><i style="left:63%;top:78%;transform:scale(0.6)"></i><i style="left:38%;top:85%;transform:scale(0.5)"></i><i style="left:12%;top:88%;transform:scale(0.7)"></i><i style="left:78%;top:86%;transform:scale(0.8)"></i><i style="left:55%;top:12%;transform:scale(0.5)"></i><i style="left:95%;top:72%;transform:scale(0.6)"></i></div>
-  <div class="col">
-    <div class="head">
-      <img src="logo-256.png" alt="The Fireflies app icon: two glowing fireflies on a violet night">
-      <div>
-        <h1>Fireflies: What to Eat</h1>
-        <p class="when">An iPhone app. Launches Thursday 10 December 2026.</p>
-        <p class="pitch">Find meals you've cooked and easy recipes with what's in your fridge.</p>
+<header class="hero">
+  <div class="sky" aria-hidden="true"><div class="aura a1"></div><div class="aura a2"></div><img class="pair-flies" src="files/fireflies-logo-1024.png" alt=""></div>
+  <div class="wrap">
+    <div class="bar">
+      <span class="brand"><img src="logo-256.png" alt="" width="36" height="36">Fireflies</span>
+      <span class="tag">Press kit</span>
+    </div>
+    <div class="lead">
+      <p class="eyebrow">An iPhone app &middot; Launches Thursday 10 December 2026</p>
+      <h1><span class="name">Fireflies: What to Eat</span>&ldquo;What should we eat?&rdquo; <em>And my mind goes blank.</em></h1>
+      <p class="subhead">Play with a universe of fireflies you can feel under your fingertips, and let a surprise meal pick for you. Or type what's in your fridge to find meals you've cooked and easy recipes.</p>
+      <div class="buttons">
+        <a class="btn main" href="fireflies-press-kit.zip" download>Download the press kit <span class="sub">29 MB</span></a>
+        <a class="btn text" href="https://apps.apple.com/app/id6809852904">Pre-order on the App Store <span aria-hidden="true">&rarr;</span></a>
       </div>
+      <p class="embargo">Please publish from Thursday 10 December 2026.</p>
     </div>
-    <div class="buttons">
-      <a class="btn main" href="fireflies-press-kit.zip" download>Download the press kit (26 MB)</a>
-      <a class="btn line" href="https://apps.apple.com/app/id6809852904">App Store, pre-order now</a>
-    </div>
-    <p class="note">Please publish from Thursday 10 December 2026.</p>
+    <ul class="strip">
+      <li><b>7</b><span>of Apple's accessibility features</span></li>
+      <li><b>No subscription</b><span>50 meals free, then &euro;9.99 once. No ads, no sign-up.</span></li>
+      <li><b>10 months</b><span>built by one mom while her baby slept</span></li>
+    </ul>
   </div>
 </header>
 
@@ -115,12 +164,9 @@
 <section>
   <div class="col text">
     <h2>What it does</h2>
-    <p>Apple approved the app I designed and built with AI, to find meals you've cooked and easy recipes with what's in your fridge.</p>
+    <p>Fireflies helps on the days you're stressed about what to eat.</p>
     <ul class="does">
-      <li>It supports 7 of Apple's accessibility features.</li>
-      <li>Play a fun game you can feel under your fingertips, and let it pick a meal for you.</li>
       <li>Type "tomato" and find a meal you made with tomato.</li>
-      <li>Coming soon: type "cozy" or "protein" and find meals by how they feel.</li>
       <li>Type "tomato" and see the ingredients of the recipe before spending time reading it.</li>
       <li>Share a blog recipe from any social media, get the ingredients automatically.</li>
       <li>Add notes to share and search your meals.</li>
@@ -135,17 +181,23 @@
     <p class="dedication">Fireflies is for my dad.</p>
     <p>My dad told me cooking is art. He showed me my first firefly. It's a magical moment I can close my eyes and go back to. That's why I named it Fireflies.</p>
     <h2>My story</h2>
-    <p>I'm building an app for my dad while my baby girl sleeps next to me. She was six months old when I started. Now she laughs at her own jokes!</p>
+    <p>I'm building Fireflies for my dad while my baby girl sleeps next to me. She was six months old when I started. Now she laughs at her own jokes!</p>
     <p>When my husband asks me what we should eat, I get stressed, draw a blank, and repeat a recent meal. So I told him I'd make an app. And I did!</p>
-    <p>It took me 10 months, with all the hardships and heart melting hugs that come with being a mom, to get Fireflies from my bedroom to the App Store.</p>
+    <p>I designed and built Fireflies with Claude, on my phone. It took me 10 months, with all the hardships and heart melting hugs that come with being a mom, to get Fireflies from my bedroom to the App Store.</p>
     <p>Sarah</p>
   </div>
 </section>
 
-<section>
-  <div class="col text">
-    <h2>About Sarah</h2>
-    <p>I am from Bangladesh, living in the Netherlands with my little love and my hardworking husband. I'm a UX designer. I also founded HowICan, to help women find jobs or get promoted. At ASML, I led design from start to finish to create software applications.</p>
+<section class="about">
+  <div class="col pair">
+    <figure class="me">
+      <img src="sarah-photo-web.jpg" alt="Sarah holding her baby girl under a big pink blossom tree. They both reach up to the flowers, smiling." loading="lazy">
+      <figcaption><a href="files/sarah-soha-photo.jpg" download>Download this photo (1572 x 2096)</a></figcaption>
+    </figure>
+    <div>
+      <h2>About Sarah</h2>
+      <p>I am from Bangladesh, living in the Netherlands with my little love and my hardworking husband. I'm a UX designer, not a developer. I also founded HowICan, to help women find jobs or get promoted. I previously worked at ASML as a designer, and ASML featured me at the European Women in Technology conference.</p>
+    </div>
   </div>
 </section>
 
@@ -156,7 +208,9 @@
       <dt>Name</dt><dd>Fireflies: What to Eat</dd>
       <dt>Made by</dt><dd>Sarah Soha, the Netherlands</dd>
       <dt>Platform</dt><dd>iPhone</dd>
-      <dt>Price</dt><dd>Free, with an optional one-time purchase</dd>
+      <dt>Price</dt><dd>Free for your first 50 meals. Fireflies Forever is a one-time &euro;9.99 ($9.99) for up to 5,000 meals.</dd>
+      <dt>Accessibility</dt><dd>7 Apple accessibility features, including VoiceOver</dd>
+      <dt>Privacy</dt><dd>No account, no ads, no tracking</dd>
       <dt>Launch</dt><dd>Thursday 10 December 2026</dd>
       <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6809852904">apps.apple.com/app/id6809852904</a></dd>
       <dt>Contact</dt><dd><a href="mailto:fireflies.app@icloud.com">fireflies.app@icloud.com</a></dd>
