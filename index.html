@@ -242,37 +242,67 @@
     .pair { animation: none; }
     .button { transition: none; }
   }
+
+  /* Top, same look as the press page */
+  header.top { position: relative; overflow: hidden; min-height: 92vh; display: flex;
+    background: radial-gradient(120% 80% at 80% 110%, #3A1A3E 0%, #1A0B22 45%, var(--night) 80%); }
+  .top .tp-wrap { position: relative; max-width: 72rem; width: 100%; margin: 0 auto; padding: 1.75rem 1.5rem 2.5rem; display: flex; flex-direction: column; }
+  .top .tp-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .top .tp-brand { display: flex; align-items: center; gap: .65rem; font-family: var(--serif); font-size: 1.2rem; color: var(--cream); text-decoration: none; }
+  .top .tp-brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .top nav { display: flex; gap: 1.5rem; font-size: .95rem; }
+  .top nav a { color: var(--muted); text-decoration: none; } .top nav a:hover { color: var(--cream); }
+  .top .tp-lead { margin: auto 0; padding: 4rem 0; max-width: 52rem; }
+  .top .tp-eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 1.5rem; }
+  .top h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 1.02; letter-spacing: -.02em; margin: 0; max-width: 15ch; }
+  .top h1 .name { display: block; font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; color: var(--muted); font-family: var(--sans); margin-bottom: 1.1rem; }
+  .top h1 em { color: var(--gold); font-style: italic; }
+  .top .tp-sub { font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.5; color: var(--cream); opacity: .85; max-width: 36rem; margin: 1.75rem 0 0; }
+  .top .tp-buttons { display: flex; flex-wrap: wrap; margin-top: 2.75rem; gap: 1.5rem; align-items: center; }
+  .top .tp-main { display: inline-block; background: var(--gold); color: var(--night); padding: 1rem 1.6rem; border-radius: 999px; text-decoration: none; font-weight: 600; box-shadow: 0 0 40px rgba(233,201,138,.35); }
+  .top .tp-text { color: var(--cream); padding: .5rem 0; border-bottom: 1px solid rgba(255,244,226,.35); text-decoration: none; }
+  .top .tp-when { color: var(--muted); font-size: .95rem; margin: 1.5rem 0 0; }
+  .tp-sky { position: absolute; inset: 0; pointer-events: none; }
+  .tp-aura { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .tp-a1 { width: 46vw; height: 46vw; right: -8vw; top: 8vh; background: radial-gradient(circle, rgba(233,201,138,.22), transparent 65%); }
+  .tp-a2 { width: 38vw; height: 38vw; left: -10vw; bottom: -12vw; background: radial-gradient(circle, rgba(140,80,170,.30), transparent 65%); }
+  .tp-flies { position: absolute; right: 1vw; top: 52%; translate: 0 -50%; width: min(33vw, 470px); mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 70%); mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+    animation: tphover 7s ease-in-out infinite alternate; }
+  @keyframes tphover { to { translate: 0 -54%; } }
+  @media (max-width: 720px) { .tp-flies { width: 70vw; right: -14vw; top: 22%; opacity: .55; } .top nav { gap: 1rem; font-size: .9rem; } .top .tp-lead { padding: 3rem 0; } }
+  @media (prefers-reduced-motion: reduce) { .tp-flies { animation: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar">
-  <a class="brand" href="#top">Fireflies</a>
-  <nav aria-label="Page">
-    <a href="#story">Story</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#support">Support</a>
-  </nav>
+<header class="top" id="top">
+  <div class="tp-sky" aria-hidden="true"><div class="tp-aura tp-a1"></div><div class="tp-aura tp-a2"></div><img class="tp-flies" src="press/files/fireflies-logo-1024.png" alt=""></div>
+  <div class="tp-wrap">
+    <div class="tp-bar">
+      <a class="tp-brand" href="#top"><img src="press/logo-256.png" alt="" width="36" height="36">Fireflies</a>
+      <nav aria-label="Page">
+        <a href="#story">Story</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+    <div class="tp-lead">
+      <p class="tp-eyebrow">An iPhone app &middot; Out Thursday 10 December</p>
+      <h1><span class="name">Fireflies: What to Eat</span>Easy meals for your <em>busy days.</em></h1>
+      <p class="tp-sub">Find your answer in the meals you love and the recipes you save. Can't decide? Let the fireflies choose.</p>
+      <div class="tp-buttons">
+        <a class="tp-main" href="https://apps.apple.com/app/id6809852904">Pre-order on the App Store</a>
+        <a class="tp-text" href="#play-h">See how it works &darr;</a>
+      </div>
+      <p class="tp-when">Free for your first 50 meals. No subscription, no ads, no sign-up.</p>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="top">
-    <div class="col hero-inner">
-      <div>
-        <h1>Easy meals for your busy days.</h1>
-        <p class="sub">Find your answer in the meals you love and the recipes you save.</p>
-        <div class="cta">
-          <a class="button" href="https://apps.apple.com/app/id6809852904">
-            Pre-order on the App Store
-          </a>
-          <span class="when">Free for iPhone. Out Thursday 10 December.</span>
-        </div>
-      </div>
-      <img class="pair" src="media/pair.png" alt="" width="900" height="738">
-    </div>
-  </section>
 
   <section class="band" aria-labelledby="play-h">
     <div class="col play">
